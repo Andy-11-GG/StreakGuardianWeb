@@ -1,0 +1,36 @@
+🔥 STREAK GUARDIAN
+WEB SYSTEM
+CONTROL CENTER
+
+MISSION TRACKER
+05 DICIEMBRE 2026 — 01 FEBRERO 2027
+
+DÍAS REGISTRADOS
+
+{{ "%02d"|format(count) }}
+FECHAS DEL PERIODO
+
+{{ total }}
+ESTADO DE MISIÓN
+
+{{ status }}
+PROGRESO DEL REGISTRO
+{{ progress }}%
+Este porcentaje representa los registros guardados, no una verificación directa de TikTok.
+
+{% with messages = get_flashed_messages(with_categories=true) %} {% if messages %}
+{% for category, message in messages %}
+{{ message }}
+{% endfor %}
+{% endif %} {% endwith %}
+CALENDARIO DE MISIÓN
+Selecciona una fecha pasada o de hoy para registrar o quitar una confirmación.
+
+{% for month in months %}
+{{ month.name }} {{ month.year }}
+{% for name in ["L", "M", "X", "J", "V", "S", "D"] %} {{ name }} {% endfor %}
+{% set first = month.days[0] %} {% for _ in range(first.weekday()) %} {% endfor %} {% for day in month.days %} {% set key = day.isoformat() %}
+today %}disabled{% endif %} title="{{ key }}"> {{ day.day }} {% if key in registered %}✓{% endif %}
+{% endfor %}
+{% endfor %}
+STREAK GUARDIAN WEB · REGISTRO MANUAL · DATOS GUARDADOS LOCALMENTE
