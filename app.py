@@ -19,9 +19,6 @@ END = date(2027, 2, 1)
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
 SUPABASE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
 
-print("SUPABASE_URL cargada:", bool(SUPABASE_URL))
-print("SUPABASE_KEY cargada:", bool(SUPABASE_KEY))
-
 def supabase_request(method, endpoint, payload=None):
     if not SUPABASE_URL or not SUPABASE_KEY:
         raise RuntimeError("Faltan las variables de conexión de Supabase en Render.")
